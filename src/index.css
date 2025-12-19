@@ -1,0 +1,205 @@
+/* =========================
+   MindEase — Best-Look Theme
+   ========================= */
+
+:root{
+  /* Light palette */
+  --bg:#0b1220;            /* background under gradients */
+  --surface:#0e1629;
+  --card:#ffffff;
+  --fg:#0f172a;
+  --muted:#5b6478;
+  --primary:#6e67ff;       /* Indigo-violet */
+  --primary-ink:#0b1020;
+  --accent:#2dd4bf;        /* Teal accent */
+  --border:#e8eaf2;
+  --ring:#a5b4fc;
+
+  --r-lg:14px; --r-xl:18px;
+  --shadow-1: 0 8px 24px rgba(12,18,34,.10);
+  --shadow-2: 0 18px 50px rgba(12,18,34,.18);
+  --ease: cubic-bezier(.22,.61,.36,1);
+  --fast:160ms; --slow:340ms;
+}
+
+[data-theme="dark"]{
+  /* Dark palette */
+  --bg:#060914;
+  --surface:#070d1c;
+  --card:#0f172a;
+  --fg:#e6ecff;
+  --muted:#9aa3b8;
+  --primary:#8f96ff;
+  --primary-ink:#0b1020;
+  --accent:#22e6c7;
+  --border:#1d2942;
+  --ring:#90a0ff;
+
+  --shadow-1: 0 10px 28px rgba(0,0,0,.35);
+  --shadow-2: 0 22px 58px rgba(0,0,0,.48);
+}
+
+/* ===== Base & Background Art ===== */
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+  margin:0;
+  font: 500 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+  color:var(--fg);
+  background:
+    radial-gradient(1200px 800px at 15% -10%, color-mix(in oklab, var(--primary) 22%, transparent), transparent 60%),
+    radial-gradient(1200px 800px at 110% 10%, color-mix(in oklab, var(--accent) 20%, transparent), transparent 60%),
+    var(--bg);
+}
+
+/* Selection */
+::selection{ background: color-mix(in oklab, var(--primary) 28%, #fff); color:#000 }
+
+/* Scrollbar */
+*::-webkit-scrollbar{width:10px;height:10px}
+*::-webkit-scrollbar-thumb{
+  background: color-mix(in oklab, var(--fg) 12%, transparent);
+  border-radius:999px; border:2px solid transparent; background-clip:content-box;
+}
+
+/* Links / Focus */
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline}
+button, [role="button"], select, textarea, input{
+  outline:none;
+  transition: box-shadow var(--fast) var(--ease), transform var(--fast) var(--ease), background var(--fast) var(--ease), border-color var(--fast) var(--ease), color var(--fast) var(--ease);
+}
+:focus-visible{ box-shadow:0 0 0 3px color-mix(in oklab, var(--ring) 55%, transparent); border-radius:12px }
+
+/* ===== Utility classes (used by your JSX) ===== */
+.border{border:1px solid var(--border)}
+.rounded-lg{border-radius:var(--r-lg)}
+.rounded-xl{border-radius:var(--r-xl)}
+.p-1{padding:.25rem}.p-3{padding:.75rem}.p-4{padding:1rem}
+.px-4{padding-left:1rem;padding-right:1rem}
+.py-3{padding-top:.75rem;padding-bottom:.75rem}
+.py-8{padding-top:2rem;padding-bottom:2rem}
+.text-sm{font-size:.95rem;color:var(--muted)}
+.text-muted{color:var(--muted)}
+.flex{display:flex}.grid{display:grid}
+.items-center{align-items:center}.justify-between{justify-content:space-between}
+.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}
+.min-h-screen{min-height:100vh}
+.max-w-6xl{max-width:72rem}.mx-auto{margin-inline:auto}
+.sticky{position:sticky}.top-0{top:0}
+.backdrop-blur{backdrop-filter:saturate(140%) blur(14px)}
+.h-56{height:14rem}.h-80{height:20rem}
+.ml-5{margin-left:1.25rem}
+.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}
+.list-decimal{list-style:decimal}.list-disc{list-style:disc}
+.min-h-\[160px\]{min-height:160px}
+
+/* ===== Themed helpers ===== */
+.bg-card{background:var(--card)}
+.bg-header{
+  background:
+    linear-gradient(180deg, color-mix(in oklab, #ffffff 86%, transparent), color-mix(in oklab, #ffffff 70%, transparent)),
+    transparent;
+}
+[data-theme="dark"] .bg-header{
+  background:
+    linear-gradient(180deg, color-mix(in oklab, #0f172a 80%, transparent), color-mix(in oklab, #0f172a 66%, transparent)),
+    transparent;
+}
+.bg-bg{background:var(--bg)}
+.fg{color:var(--fg)}
+
+/* Cards */
+.bg-card, .card{
+  box-shadow:var(--shadow-1);
+  transition: transform var(--slow) var(--ease), box-shadow var(--slow) var(--ease), background var(--fast) var(--ease);
+}
+.bg-card:hover, .card:hover{ transform:translateY(-2px); box-shadow:var(--shadow-2) }
+
+/* Header glass + subtle border */
+header.border-b{ border-bottom:1px solid color-mix(in oklab, var(--border) 70%, transparent) }
+
+/* Animated gradient brand bar */
+.brand-bar{
+  height:4px;
+  background: linear-gradient(90deg, #7c87ff, #22e6c7, #7c87ff);
+  background-size: 200% 100%;
+  animation: slidebar 4s linear infinite;
+  box-shadow: 0 4px 14px color-mix(in oklab, var(--primary) 35%, transparent);
+}
+@keyframes slidebar{ 0%{background-position:0% 50%} 100%{background-position:200% 50%} }
+
+/* Buttons */
+.btn-primary{
+  background: linear-gradient(180deg, color-mix(in oklab, var(--primary) 98%, #fff 0%), color-mix(in oklab, var(--primary) 86%, #000 0%));
+  color: var(--primary-ink);
+  border: 1px solid color-mix(in oklab, var(--primary) 45%, transparent);
+  box-shadow: 0 10px 22px color-mix(in oklab, var(--primary) 36%, transparent);
+  will-change: transform, box-shadow, filter;
+}
+.btn-primary:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 16px 32px color-mix(in oklab, var(--primary) 44%, transparent);
+  filter: saturate(1.05);
+}
+.btn-primary:active{ transform:translateY(0) }
+
+.btn-outline{
+  background: color-mix(in oklab, var(--card) 86%, transparent);
+  color: var(--fg);
+  border: 1px solid var(--border);
+}
+.btn-outline:hover{ background: color-mix(in oklab, var(--card) 94%, transparent); transform: translateY(-1px); box-shadow: var(--shadow-1) }
+
+/* Inputs */
+textarea, input, select{
+  background: color-mix(in oklab, var(--card) 95%, transparent);
+  border: 1px solid var(--border);
+  color: var(--fg);
+  border-radius: var(--r-lg);
+}
+textarea:focus, input:focus, select:focus{
+  border-color: color-mix(in oklab, var(--ring) 60%, var(--border));
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 30%, transparent);
+}
+
+/* Nav links with underline grow */
+nav a{ position:relative; padding:.25rem .1rem }
+nav a::after{
+  content:""; position:absolute; left:0; bottom:-6px; width:0; height:2px; border-radius:2px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  transition: width var(--fast) var(--ease);
+}
+nav a:hover::after{ width:100% }
+
+/* Crisis banner tint */
+.bg-amber-50{ background: color-mix(in oklab, #fef3c7 88%, var(--card)) }
+.text-amber-900{ color:#7a5900 }
+[data-theme="dark"] .bg-amber-50{ background: color-mix(in oklab, #2a2206 82%, var(--card)) }
+[data-theme="dark"] .text-amber-900{ color:#ffe59a }
+
+/* Recharts polish */
+.recharts-default-tooltip{
+  backdrop-filter: blur(12px);
+  background: color-mix(in oklab, var(--card) 85%, transparent);
+  border: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+  color: var(--fg) !important;
+  padding: .55rem .75rem !important;
+  box-shadow: var(--shadow-1);
+}
+
+/* Footer */
+footer .text-sm{ color:var(--muted) }
+
+/* Page enter animation */
+@keyframes slideFadeIn { from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:translateY(0)} }
+main{ animation: slideFadeIn var(--slow) var(--ease) }
+
+/* Small screens */
+@media (max-width:640px){
+  .max-w-6xl{ padding-inline:.5rem }
+  nav a{ font-size:.95rem }
+  .h-80{ height:16rem }
+}
